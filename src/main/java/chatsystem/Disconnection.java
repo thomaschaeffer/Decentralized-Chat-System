@@ -5,11 +5,11 @@ import java.lang.InterruptedException;
 /**
  * This is a thread responsible for checking all the absent user
  * It check periodically the last activity timestamp of each users
- * if it's above timeLimite it remove them from our list
+ * if it's above timeLimit it remove them from our list
  */
 public class Disconnection extends Thread {
 
-    private long timeLimite= 10000;
+    private long timeLimit= 10000;
     public UserList activeList;
 
     public Disconnection(UserList activeList) {
@@ -19,15 +19,15 @@ public class Disconnection extends Thread {
      * Start the disconnection thread.
      * Every second, the thread checks the last activity
      * of all the user in our list and removes those who
-     * have not give an udpate in the last timeLimite
+     * have not give an udpate in the last timeLimit
      */
     @Override
     public void run(){
         while (!Thread.currentThread().isInterrupted()){
             try{
             sleep(1000);
-            for (String IP: activeList.GetIP()){
-                if(System.currentTimeMillis() - activeList.GetTimestamp(IP) > timeLimite){
+            for (String IP: activeList.getIP()){
+                if(System.currentTimeMillis() - activeList.getTimestamp(IP) > timeLimit){
                     handler(IP);
                 }
             }
@@ -43,6 +43,6 @@ public class Disconnection extends Thread {
      * @param ip the IP address of the user we want to disconnected
      */
     private void handler(String ip) {
-        activeList.Remove(ip);
+        activeList.remove(ip);
     }
 }

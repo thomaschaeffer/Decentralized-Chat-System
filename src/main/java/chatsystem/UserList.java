@@ -19,7 +19,7 @@ public class UserList {
     /**
      * Creates an empty user list.
      */
-    public UserList(){
+    public userList(){
         this.userlist = new Hashtable<>();
     }
 
@@ -30,7 +30,7 @@ public class UserList {
      * @param nickname  user's nickname
      * @param time      user's last activity timestamp
      */
-    public void Add(String ip,String nickname,long time){
+    public void add(String ip,String nickname,long time){
         CustomTuple<String,Long> tuple = new CustomTuple<>(nickname,time);
         this.userlist.put(ip,tuple);
     }
@@ -40,7 +40,7 @@ public class UserList {
      *
      * @param ip        User's ip
      */
-    public void Remove(String ip){
+    public void remove(String ip){
         this.userlist.remove(ip);
     }
 
@@ -50,7 +50,7 @@ public class UserList {
      * @param nickname  the nickname we are searching for
      * @return          true if the nickname is already present, false otherwise
      */
-    public boolean IsPresent(String nickname){
+    public boolean isPresent(String nickname){
         for (CustomTuple tuple: this.userlist.values()){
             if (tuple.getFirst().equals(nickname)){
                 return true;
@@ -65,7 +65,7 @@ public class UserList {
      * @param ip        User's IP address
      * @param nickname  The new nickname
      */
-    public void ModifyNickName(String ip,String nickname){
+    public void modifyNickName(String ip,String nickname){
         this.userlist.get(ip).setFirst(nickname);
     }
 
@@ -75,7 +75,7 @@ public class UserList {
      *
      * @param ip User's IP address
      */
-    public void UpdateTimestamp(String ip) {
+    public void updateTimestamp(String ip) {
         this.userlist.get(ip).setSecond(System.currentTimeMillis());
     }
 
@@ -85,7 +85,7 @@ public class UserList {
      * @param ip    the IP address of the user
      * @return      the user's nickname
      */
-    public String GetName(String ip){
+    public String getName(String ip){
         return  this.userlist.get(ip).getFirst();
     }
 
@@ -94,7 +94,7 @@ public class UserList {
      *
      * @return  A set containing all user IP addresses
      */
-    public Set<String> GetIP(){
+    public Set<String> getIP(){
         return new HashSet<>(this.userlist.keySet());
     }
     
@@ -104,7 +104,7 @@ public class UserList {
      * @param ip    the user's IP addresse
      * @return      the last activity timestamp
      */
-    public long GetTimestamp(String ip){
+    public long getTimestamp(String ip){
         return  this.userlist.get(ip).getSecond();
     }
 
@@ -114,7 +114,7 @@ public class UserList {
      * @param ip    The IP address we are searching for
      * @return      true if the IP address exists in the list, false otherwise
      */
-    public boolean IsKnow(String ip){
+    public boolean isKnown(String ip){
         return this.userlist.containsKey(ip);
     }
 }

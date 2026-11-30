@@ -71,30 +71,30 @@ public class Receiver extends Thread {
 
         switch(flag) {
             case "update":
-                if ( this.activeList.IsKnow(address)){
-                    this.activeList.UpdateTimestamp(address);
+                if ( this.activeList.isKnown(address)){
+                    this.activeList.updateTimestamp(address);
                 } else {
-                    this.activeList.Add(address,address,System.currentTimeMillis());
+                    this.activeList.add(address,address,System.currentTimeMillis());
                 }
                 break;
             case "connection":
                 System.out.println("connection");
-                if ( this.activeList.IsKnow(address)){
-                    this.activeList.UpdateTimestamp(address);
+                if ( this.activeList.isKnown(address)){
+                    this.activeList.updateTimestamp(address);
                 } else {
-                    this.activeList.Add(address,address,System.currentTimeMillis());
+                    this.activeList.add(address,address,System.currentTimeMillis());
                 }                
                 break;
             case "deconnection":
                 System.out.println("deconnection");
-                this.activeList.Remove(address);
+                this.activeList.remove(address);
                 break;
             case "change_name":
                 System.out.println("change name");
-                if (this.activeList.IsKnow(address)){
-                    this.activeList.ModifyNickName(address, content);
+                if (this.activeList.isKnown(address)){
+                    this.activeList.modifyNickName(address, content);
                 } else {
-                    this.activeList.Add(address,content,System.currentTimeMillis());
+                    this.activeList.add(address,content,System.currentTimeMillis());
                 }
                 break;
             default:

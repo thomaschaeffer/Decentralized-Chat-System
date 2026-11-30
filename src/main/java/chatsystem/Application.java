@@ -76,7 +76,7 @@ public class Application {
      */
     public int changeUsername(String name) {
         System.out.println("Trying to change username to "+name);
-        if (!myList.IsPresent(name)) {
+        if (!myList.isPresent(name)) {
             username = name;
             try {
                 msgSender.sendBroadcastName(username);
@@ -93,8 +93,8 @@ public class Application {
      */
     public void listActive() {
         System.out.println("Showing active users:");
-        for (String IP: myList.GetIP()) {
-            System.out.println(myList.GetName(IP));
+        for (String IP: myList.getIP()) {
+            System.out.println(myList.getName(IP));
         } 
     }   
 
