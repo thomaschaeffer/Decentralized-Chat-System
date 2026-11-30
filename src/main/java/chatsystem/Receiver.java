@@ -89,10 +89,10 @@ public class Receiver extends Thread {
                 System.out.println("deconnection");
                 this.activeList.remove(address);
                 break;
-            case "change_name":
-                System.out.println("change name");
+            case "change_username":
+                System.out.println("change username");
                 if (this.activeList.isKnown(address)){
-                    this.activeList.modifyNickName(address, content);
+                    this.activeList.modifyUsername(address, content);
                 } else {
                     this.activeList.add(address,content,System.currentTimeMillis());
                 }

@@ -66,7 +66,7 @@ public class Application {
 
     /**
      * Sends a message to change our username
-     * The name must not already be used by another user.
+     * The username must not already be used by another user.
      * If the change is accepted, it send a broadcast to the network.
      * 
      * @param name  the new username
@@ -94,7 +94,7 @@ public class Application {
     public void listActive() {
         System.out.println("Showing active users:");
         for (String IP: myList.getIP()) {
-            System.out.println(myList.getName(IP));
+            System.out.println(myList.getUsername(IP));
         } 
     }   
 

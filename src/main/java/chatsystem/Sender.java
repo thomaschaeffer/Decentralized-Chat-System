@@ -35,8 +35,8 @@ public class Sender {
      * The message is : "flag,content"
      * 
      * @param strAdrDest    destination IP address
-     * @param flag          message type (connection ,update, deconnection, change_name)
-     * @param content       additional information (for exemple name when it's a change_name flag)
+     * @param flag          message type (connection ,update, deconnection, change_username)
+     * @param content       additional information (for exemple username when it's a change_username flag)
      * @throws IOException  if the address can't be solved or the packet can't be sent
      */
     private void sendUDP(String strAdrDest, String flag, String content) throws IOException {
@@ -85,11 +85,11 @@ public class Sender {
     /**
      * Broadcast a username change to the other users
      * 
-     * @param name          new username
+     * @param username          new username
      * @throws IOException  if the message can't be sent
      */
-    public void sendBroadcastName(String name) throws IOException{
-        sendUDP("", "change_name", name);
+    public void sendBroadcastName(String username) throws IOException{
+        sendUDP("", "change_username", username);
     }
 
     /**

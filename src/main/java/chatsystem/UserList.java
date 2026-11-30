@@ -7,13 +7,13 @@ import java.util.Set;
 /**
  * Manages the list of users currently connected to the network.
  * Each user is identified by their IP address and associated
- * with their nickname and last activity timestamp.
+ * with their username and last activity timestamp.
  */
 public class UserList {
 
     /**
      * Stores user using their IP adress as the key.
-     * Each value contains the user's nickname and his last activity timestamp.
+     * Each value contains the user's username and his last activity timestamp.
      */
     private Map<String,CustomTuple<String,Long>> userlist;
     /**
@@ -27,11 +27,11 @@ public class UserList {
      * Adds a new user to the list
      *
      * @param ip        User's ip
-     * @param nickname  user's nickname
+     * @param username  user's username
      * @param time      user's last activity timestamp
      */
-    public void add(String ip,String nickname,long time){
-        CustomTuple<String,Long> tuple = new CustomTuple<>(nickname,time);
+    public void add(String ip,String username,long time){
+        CustomTuple<String,Long> tuple = new CustomTuple<>(username,time);
         this.userlist.put(ip,tuple);
     }
     
@@ -45,14 +45,14 @@ public class UserList {
     }
 
     /**
-     * Checks if the nickname is already used by another user.
+     * Checks if the username is already used by another user.
      *
-     * @param nickname  the nickname we are searching for
-     * @return          true if the nickname is already present, false otherwise
+     * @param username  the username we are searching for
+     * @return          true if the username is already present, false otherwise
      */
-    public boolean isPresent(String nickname){
+    public boolean isPresent(String username){
         for (CustomTuple tuple: this.userlist.values()){
-            if (tuple.getFirst().equals(nickname)){
+            if (tuple.getFirst().equals(username)){
                 return true;
             }
         }
@@ -60,13 +60,13 @@ public class UserList {
     }
 
     /**
-     * Modify the nickname associated with a given IP address
+     * Modify the username associated with a given IP address
      *
      * @param ip        User's IP address
-     * @param nickname  The new nickname
+     * @param username  The new username
      */
-    public void modifyNickName(String ip,String nickname){
-        this.userlist.get(ip).setFirst(nickname);
+    public void modifyUsername(String ip,String username){
+        this.userlist.get(ip).setFirst(username);
     }
 
 
@@ -80,12 +80,12 @@ public class UserList {
     }
 
     /**
-     * Return the nickname associated with the given IP address
+     * Return the username associated with the given IP address
      *
      * @param ip    the IP address of the user
-     * @return      the user's nickname
+     * @return      the user's username
      */
-    public String getName(String ip){
+    public String getUsername(String ip){
         return  this.userlist.get(ip).getFirst();
     }
 
