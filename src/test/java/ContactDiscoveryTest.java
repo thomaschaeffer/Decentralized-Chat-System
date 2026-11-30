@@ -51,32 +51,32 @@ public class ContactDiscoveryTest {
             // Connection: the user is added, its nickname is its IP by default
             msgSender.sendBroadcastConnexion();
             Thread.sleep(100);
-            assertEquals(1, myList.GetIP().size(), "Expected exactly one user after the connection packet");
-            for (String IP: myList.GetIP()){
-                assertEquals(IP, myList.GetName(IP), "The default nickname should be the IP address");
+            assertEquals(1, myList.getIP().size(), "Expected exactly one user after the connection packet");
+            for (String IP: myList.getIP()){
+                assertEquals(IP, myList.getUsername(IP), "The default nickname should be the IP address");
 
             }
 
             // Name change: the nickname is modified
             msgSender.sendBroadcastName("here");
             Thread.sleep(100);
-            assertEquals(1, myList.GetIP().size(), "The name change should not add a new user");
-            for (String IP: myList.GetIP()){
-                assertEquals("here", myList.GetName(IP),"The nickname was not changed");
+            assertEquals(1, myList.getIP().size(), "The name change should not add a new user");
+            for (String IP: myList.getIP()){
+                assertEquals("here", myList.getUsername(IP),"The nickname was not changed");
             }
 
             // Update: the user stays in the list and keeps its nickname
             msgSender.sendBroadcastUpdate();
             Thread.sleep(100);
-            assertEquals(1, myList.GetIP().size(), "The update should not add or remove a user");
-            for (String IP: myList.GetIP()){
-                assertEquals("here", myList.GetName(IP), "The update should not change the nickname");
+            assertEquals(1, myList.getIP().size(), "The update should not add or remove a user");
+            for (String IP: myList.getIP()){
+                assertEquals("here", myList.getUsername(IP), "The update should not change the nickname");
             }
 
             // Disconnection: the user is removed from the list
             msgSender.sendBroadcastDeconnexion();
             Thread.sleep(100);
-            assertTrue(myList.GetIP().isEmpty(), "The list should be empty after the disconnection packet");
+            assertTrue(myList.getIP().isEmpty(), "The list should be empty after the disconnection packet");
         }finally {
             if (msgSender!= null){
                 msgSender.close();
@@ -104,22 +104,22 @@ public class ContactDiscoveryTest {
             Thread.sleep(1500);
 
             // Timestamp before SendUpdate starts
-            assertEquals(1, myList.GetIP().size(), "Expected exactly one user after the connection packet");
+            assertEquals(1, myList.getIP().size(), "Expected exactly one user after the connection packet");
             long time1 = 0;
-            for (String IP: myList.GetIP()){
-                time1 = myList.GetTimestamp(IP);
+            for (String IP: myList.getIP()){
+                time1 = myList.getTimestamp(IP);
             }
             sendUpdate = new SendUpdate(msgSender);
             sendUpdate.setDaemon(true);
             sendUpdate.start();
             Thread.sleep(1500);
             // Timestamp after at least one update has been sent
-            assertEquals(1, myList.GetIP().size(), "The user disappeared during the test");
+            assertEquals(1, myList.getIP().size(), "The user disappeared during the test");
             long time2 = 0;
-            for (String IP: myList.GetIP()){
-                time2 = myList.GetTimestamp(IP);
+            for (String IP: myList.getIP()){
+                time2 = myList.getTimestamp(IP);
             }
-            for (String IP: myList.GetIP()){
+            for (String IP: myList.getIP()){
                 assertTrue(time2 > time1, "The timestamp was not refreshed by SendUpdate");
             }
         }finally {
@@ -149,9 +149,9 @@ public class ContactDiscoveryTest {
             msgSender = new Sender(senderPort, socketPort, 256);
             msgSender.sendBroadcastConnexion();
             Thread.sleep(300);
-            assertEquals(1, myList.GetIP().size(), "The connection packet was not received");
+            assertEquals(1, myList.getIP().size(), "The connection packet was not received");
             Thread.sleep(12000);
-            assertTrue(myList.GetIP().isEmpty(), "The user is not disconnected");
+            assertTrue(myList.getIP().isEmpty(), "The user is not disconnected");
         }finally {
             disconnection.interrupt();
             if (msgSender != null) {
@@ -169,24 +169,24 @@ public class ContactDiscoveryTest {
         UserList myList = new UserList();
         long time = System.currentTimeMillis();
 
-        // Add
-        myList.Add("10.10.40.245","toto",time);
-        assertEquals(1, myList.GetIP().size(), "The user was not added");
-        assertTrue(myList.IsKnow("10.10.40.245"), "The user should be known after Add");
+        // add
+        myList.add("10.10.40.245","toto",time);
+        assertEquals(1, myList.getIP().size(), "The user was not added");
+        assertTrue(myList.isKnown("10.10.40.245"), "The user should be known after add");
 
-        // Remove
-        myList.Remove("10.10.40.245");
-        assertTrue(myList.GetIP().isEmpty(), "The list should be empty after Remove");
+        // remove
+        myList.remove("10.10.40.245");
+        assertTrue(myList.getIP().isEmpty(), "The list should be empty after remove");
 
         // Nickname modification
-        myList.Add("10.10.40.245","Armand",time);
-        myList.ModifyNickName("10.10.40.245","Thomas");
-        assertEquals("Thomas", myList.GetName("10.10.40.245"), "The nickname was not modified");
+        myList.add("10.10.40.245","Armand",time);
+        myList.modifyUsername("10.10.40.245","Thomas");
+        assertEquals("Thomas", myList.getUsername("10.10.40.245"), "The nickname was not modified");
 
         // Timestamp update
         Thread.sleep(10);
-        myList.UpdateTimestamp("10.10.40.245");
-        assertTrue(myList.GetTimestamp("10.10.40.245") > time, "The timestamp was not updated");
+        myList.updateTimestamp("10.10.40.245");
+        assertTrue(myList.getTimestamp("10.10.40.245") > time, "The timestamp was not updated");
 
     }
 
