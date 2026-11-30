@@ -48,29 +48,29 @@ public class ContactDiscoveryTest {
             Thread.sleep(100);
             msgSender = new Sender(senderPort, socketPort, 256);
 
-            // Connection: the user is added, its nickname is its IP by default
+            // Connection: the user is added, its username is its IP by default
             msgSender.sendBroadcastConnexion();
             Thread.sleep(100);
             assertEquals(1, myList.getIP().size(), "Expected exactly one user after the connection packet");
             for (String IP: myList.getIP()){
-                assertEquals(IP, myList.getUsername(IP), "The default nickname should be the IP address");
+                assertEquals(IP, myList.getUsername(IP), "The default username should be the IP address");
 
             }
 
-            // Name change: the nickname is modified
+            // Name change: the username is modified
             msgSender.sendBroadcastName("here");
             Thread.sleep(100);
             assertEquals(1, myList.getIP().size(), "The name change should not add a new user");
             for (String IP: myList.getIP()){
-                assertEquals("here", myList.getUsername(IP),"The nickname was not changed");
+                assertEquals("here", myList.getUsername(IP),"The username was not changed");
             }
 
-            // Update: the user stays in the list and keeps its nickname
+            // Update: the user stays in the list and keeps its username
             msgSender.sendBroadcastUpdate();
             Thread.sleep(100);
             assertEquals(1, myList.getIP().size(), "The update should not add or remove a user");
             for (String IP: myList.getIP()){
-                assertEquals("here", myList.getUsername(IP), "The update should not change the nickname");
+                assertEquals("here", myList.getUsername(IP), "The update should not change the username");
             }
 
             // Disconnection: the user is removed from the list
@@ -162,7 +162,7 @@ public class ContactDiscoveryTest {
     }
 
     /**
-     * Checks the UserList methods: add, remove, nickname modification and timestamp update.
+     * Checks the UserList methods: add, remove, username modification and timestamp update.
      */
     @Test
     void UserListTest() throws InterruptedException{
@@ -181,7 +181,7 @@ public class ContactDiscoveryTest {
         // Nickname modification
         myList.add("10.10.40.245","Armand",time);
         myList.modifyUsername("10.10.40.245","Thomas");
-        assertEquals("Thomas", myList.getUsername("10.10.40.245"), "The nickname was not modified");
+        assertEquals("Thomas", myList.getUsername("10.10.40.245"), "The username was not modified");
 
         // Timestamp update
         Thread.sleep(10);
