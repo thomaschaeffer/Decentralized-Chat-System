@@ -1,4 +1,4 @@
-package chatsystem.udp;
+package chatsystem.contactdiscovery;
 
 import java.lang.InterruptedException;
 import chatsystem.app.UserList;

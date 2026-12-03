@@ -1,4 +1,4 @@
-package chatsystem.udp;
+package chatsystem.contactdiscovery;
 
 import java.io.IOException;
 import java.net.*;

@@ -1,4 +1,4 @@
-package chatsystem.udp;
+package chatsystem.contactdiscovery;
 
 import chatsystem.app.UserList;
 /**

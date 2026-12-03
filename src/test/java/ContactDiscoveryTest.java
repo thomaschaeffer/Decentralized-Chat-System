@@ -1,5 +1,6 @@
 import chatsystem.app.*;
-import chatsystem.udp.*;
+import chatsystem.contactdiscovery.*;
+
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
