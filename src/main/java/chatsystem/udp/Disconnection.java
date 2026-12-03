@@ -1,6 +1,7 @@
-package chatsystem;
+package chatsystem.udp;
 
 import java.lang.InterruptedException;
+import chatsystem.app.UserList;
 
 /**
  * This is a thread responsible for checking all the absent user

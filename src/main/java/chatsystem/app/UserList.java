@@ -1,4 +1,4 @@
-package chatsystem;
+package chatsystem.app;
 
 import java.util.HashSet;
 import java.util.Hashtable;
@@ -19,7 +19,7 @@ public class UserList {
     /**
      * Creates an empty user list.
      */
-    public userList(){
+    public UserList(){
         this.userlist = new Hashtable<>();
     }
 

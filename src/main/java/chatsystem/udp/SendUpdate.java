@@ -1,5 +1,6 @@
-package chatsystem;
+package chatsystem.udp;
 
+import chatsystem.app.UserList;
 /**
  * This thread is responsible for telling every user that I'm still alive.
  * It periodically sends a broadcast to all the users on the network.

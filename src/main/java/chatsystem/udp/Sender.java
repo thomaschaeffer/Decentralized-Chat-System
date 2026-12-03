@@ -1,8 +1,9 @@
-package chatsystem;
+package chatsystem.udp;
 
 import java.io.IOException;
 import java.net.*;
 import java.util.Arrays;
+import chatsystem.app.UserList;
 /**
  * Handles the sending of UDP messages to the other users
  * 

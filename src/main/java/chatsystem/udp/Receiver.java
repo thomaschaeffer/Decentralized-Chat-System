@@ -1,9 +1,10 @@
-package chatsystem;
+package chatsystem.udp;
 
 import java.io.IOException;
 import java.net.*;
 
 import javax.management.RuntimeErrorException;
+import chatsystem.app.UserList;
 
 /**
  * Handles the reception of UDP messages from the other users

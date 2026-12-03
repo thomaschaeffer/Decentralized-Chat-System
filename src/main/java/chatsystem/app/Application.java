@@ -1,7 +1,8 @@
-package chatsystem;
+package chatsystem.app;
 
 import java.io.IOException;
 import java.net.*;
+import chatsystem.udp.*;
 
 /**
  * Main controller of the ChatSystem application
