@@ -38,7 +38,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.5.0</version>
                 <configuration>
-                    <mainClass>chatsystem.Main</mainClass>
+                    <mainClass>chatsystem.app.Main</mainClass>
                 </configuration>
             </plugin>
         </plugins>
